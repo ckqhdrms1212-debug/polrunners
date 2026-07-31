@@ -4446,7 +4446,7 @@ const REC_FORM='https://docs.google.com/forms/d/e/1FAIpQLSdQimCMDapGhQyG_Av78qEF
 const RF_NAME='entry.467091947', RF_EVENT='entry.775539289', RF_TIME='entry.428635822';
 
 function loadLiveData() {
-  fetch(CSV_URL)
+  fetch(CSV_URL + '&t=' + Date.now())
     .then(r => { if(!r.ok) throw new Error(); return r.text(); })
     .then(txt => {
       const lines = txt.trim().split('\n').slice(1);
@@ -4523,11 +4523,6 @@ function renderHeader(){
 }
 
 function renderMonthScroll(){
-  // 항상 현재 월 또는 최신 월로 갱신
-  const nowYM=TODAY.getFullYear()+'-'+String(TODAY.getMonth()+1).padStart(2,'0');
-  if(months.includes(nowYM)) selMonth=nowYM;
-  else selMonth=months[months.length-1];
-
   const el=document.getElementById('monthScroll');
   el.innerHTML=[...months].reverse().map(m=>{
     const[y,mo]=m.split('-');
