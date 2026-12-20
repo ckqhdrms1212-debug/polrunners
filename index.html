@@ -4472,11 +4472,17 @@ const RAW = `2025. 2. 1,10.18,차봉근
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // 분명한 오타만 합침(261221). 소속 유무·다른 소속 같은 애매한 건 운영자 확인 후 추가.
 const NAME_FIX={'울산첨':'울산청','율산청':'울산청','을주서':'울주서','부신청':'부산청','서울첫':'서울청'};
+// 같은 사람 이름 통일(261221 운영자 확인: 소속 표기만 다른 경우). 다른 소속(이상민·김헌용)은 합치지 않음.
+const NAME_SAME={
+  '신호진':'울산남부서 신호진','정재훈':'서울청 정재훈','최규혁':'울산청 최규혁',
+  '인천청 계양서 최승호':'인천청 최승호','강원 박찬모':'강원춘천 박찬모','경기북부 류호승':'경기북부청 류호승',
+  '부산 김동수':'부산청 김동수','경남 이재화':'경남청 이재화','뽀송아빠':'경남청 뽀송아빠'
+};
 function normName(n){
   let v=String(n||'').replace(/[\u00a0\s]+/g,' ').trim();
   const sp=v.indexOf(' ');
   if(sp>0){const head=v.slice(0,sp); if(NAME_FIX[head]) v=NAME_FIX[head]+v.slice(sp);}
-  return v;
+  return NAME_SAME[v]||v;
 }
 function ymdOf(s){ // "2025. 2. 1" 또는 "2025-02-01" → "2025-02-01"
   const p=String(s).trim().split(/[.\-\/]/).map(x=>x.trim()).filter(Boolean);
