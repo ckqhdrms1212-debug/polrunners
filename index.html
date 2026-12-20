@@ -10,13 +10,13 @@
   --bg:#060a10; --surface:#0d1520; --surface2:#111d2e;
   --border:#1a2d45; --blue:#1e90ff; --blue2:#0a4a8a;
   --green:#00d48a; --gold:#ffc926; --red:#ff4f6a;
-  --text:#e8f0fe; --muted:#5a7a9a;
+  --text:#e8f0fe; --muted:#7b9bbc;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100vh;padding-bottom:80px}
 
 /* 헤더 */
-.hdr{background:linear-gradient(180deg,#0a1929,#060a10);border-bottom:1px solid var(--border);padding:20px 16px 0;position:sticky;top:0;z-index:100}
+.hdr{background:linear-gradient(180deg,#0a1929,#060a10);border-bottom:1px solid var(--border);padding:16px 16px 0;position:sticky;top:0;z-index:100;max-width:480px;margin:0 auto}
 .hdr-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .logo{font-family:'Black Han Sans',sans-serif;font-size:20px;color:#fff}
 .logo span{color:var(--blue)}
@@ -27,13 +27,13 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
 .stat-v{font-size:14px;font-weight:900}
 
 /* 하단 탭바 */
-.tabbar{position:fixed;bottom:0;left:0;right:0;background:#0a1929;border-top:1px solid var(--border);display:flex;z-index:200}
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#0a1929;border-top:1px solid var(--border);display:flex;z-index:200}
 .tabb{flex:1;padding:8px 2px 12px;border:none;background:none;color:var(--muted);font-size:9px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .15s}
 .tabb .ico{font-size:18px}
 .tabb.on{color:var(--blue);font-weight:700}
 
 /* 페이지 */
-.page{display:none;padding:16px}
+.page{display:none;padding:16px;max-width:480px;margin:0 auto}
 .page.on{display:block}
 
 /* 공통 카드 */
@@ -70,10 +70,11 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
 .cal-wd:first-child{color:#ff6b6b}
 .cal-wd:last-child{color:#6bb5ff}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
-.cd{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;transition:background .1s;position:relative}
+.cd{height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;transition:background .1s;position:relative}
 .cd:active{transform:scale(.88)}
-.cd.blank{color:#1e3050;pointer-events:none}
-.cd.future{color:#1e3050;pointer-events:none}
+.cd.blank{color:#2a4060;pointer-events:none}
+.cd.future{color:#2a4060;pointer-events:none}
+.cd.has::before{content:'';position:absolute;top:4px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--green)}
 .cd.ok{color:var(--text)}
 .cd.sun{color:#ff6b6b}.cd.sat{color:#6bb5ff}
 .cd.today::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--gold)}
@@ -160,13 +161,37 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
 .bc-bar{width:100%;border-radius:3px 3px 0 0;min-height:2px}
 .bc-lbl{font-size:8px;color:var(--muted);white-space:nowrap}
 
+.hdr .stats-mini{display:none;font-size:12px;color:var(--muted);padding-bottom:10px}
+.hdr .stats-mini b{font-weight:900}
+.hdr.mini .stats,.hdr.mini .sub,.hdr.mini .don-note{display:none}
+.hdr.mini .stats-mini{display:block}
+.hdr.mini .hdr-top{margin-bottom:6px}
+.don-note{font-size:10px;color:var(--muted);text-align:center;margin:-8px 0 10px}
+.loading{color:var(--muted)!important;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+.stale-note{background:#2a1f00;border:1px solid #5a4500;color:var(--gold);border-radius:10px;padding:8px 12px;font-size:11px;margin-bottom:10px;display:none}
+.stale-note.on{display:block}
+.date-chips{display:flex;gap:6px}
+.dchip{flex:1;padding:11px 2px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:14px;font-weight:700;font-family:'Noto Sans KR',sans-serif;cursor:pointer;text-align:center}
+.dchip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.cal-wrap{display:none;margin-top:12px}
+.cal-wrap.on{display:block}
+.date-lbl{text-align:center;margin-top:10px;font-size:13px;color:var(--muted)}
+.date-lbl strong{color:var(--blue)}
+.quick-row.top{margin:0 0 10px;flex-wrap:nowrap}
+.quick-row.top .qbtn{flex:1;padding:8px 2px;font-size:12px}
+.sub-dock{position:sticky;bottom:64px;z-index:50;background:var(--bg);box-shadow:0 -14px 14px var(--bg);padding:8px 0 6px;margin-top:6px}
+.sub-dock .sub-btn{margin-top:0}
+.name-hint{font-size:11px;color:var(--muted);margin:-4px 0 10px;line-height:1.6}
+.ov-actions{display:flex;flex-direction:column;gap:10px;align-items:center}
+.ov-btn.ghost{background:none;border:1px solid var(--border);color:var(--muted);font-size:13px;padding:10px 20px}
 .sec-lbl{font-size:11px;color:var(--muted);margin-bottom:8px;letter-spacing:.5px;text-transform:uppercase}
 </style>
 </head>
 <body>
 
 <!-- 헤더 -->
-<div class="hdr">
+<div class="hdr" id="hdr">
   <div class="hdr-top">
     <a href="https://m.cafe.naver.com/ca-fe/polrunners?tc=section_home_my_cafe" target="_blank" style="text-decoration:none">
       <div class="logo">🏃 <span>폴러너즈</span> <span style="font-size:12px;color:var(--muted);font-family:'Noto Sans KR',sans-serif;font-weight:400">☞ 카페</span></div>
@@ -178,10 +203,13 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
     <div class="stat"><div class="stat-l">총 기부금</div><div class="stat-v" style="color:var(--green)" id="hTotalDon">-</div></div>
     <div class="stat"><div class="stat-l">참여 멤버</div><div class="stat-v" style="color:var(--gold)" id="hMembers">-</div></div>
   </div>
+  <div class="don-note">총 기부금 = 누적 거리 × 100원 + 이전 누적 기부금 2,330,000원</div>
+  <div class="stats-mini" id="hMini">불러오는 중…</div>
 </div>
 
 <!-- 페이지: 이달 순위 -->
 <div class="page" id="pg-rank">
+  <div class="stale-note" data-stale>실시간 데이터를 불러오지 못해 저장본(5월 기준)을 보여드립니다.</div>
   <div class="month-scroll" id="monthScroll"></div>
   <div class="sec-lbl" id="monthLabel"></div>
   <div id="rankList"></div>
@@ -189,6 +217,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
 
 <!-- 페이지: 연간 마일리지 -->
 <div class="page" id="pg-all">
+  <div class="stale-note" data-stale>실시간 데이터를 불러오지 못해 저장본(5월 기준)을 보여드립니다.</div>
   <div class="month-scroll" id="yearScroll"></div>
   <div class="sec-lbl" id="yearLabel"></div>
   <div id="allList"></div>
@@ -210,7 +239,9 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
       <button class="btn-sm" id="nameBtn" onclick="toggleNameEdit()">입력</button>
     </div>
     <div class="name-edit" id="nameEdit">
-      <input class="inp" id="nameInp" type="text" placeholder="ex. 울산청 김누누" maxlength="30" style="margin-top:12px">
+      <input class="inp" id="nameInp" type="text" list="nameList" autocomplete="off" placeholder="ex. 울산청 김누누" maxlength="30" style="margin-top:12px">
+      <datalist id="nameList"></datalist>
+      <div class="name-hint">기존 회원은 목록에서 골라주세요. 소속·이름을 매번 똑같이 써야 기록이 합쳐집니다.<br>처음 오셨으면 "소속 이름" 형식으로 새로 입력하세요.</div>
       <button class="btn-full" onclick="saveName()">저장</button>
     </div>
   </div>
@@ -220,6 +251,13 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
 
   <!-- 달력 -->
   <div class="card" style="margin-bottom:12px">
+    <div class="date-chips">
+      <button class="dchip" id="dc0" onclick="pickOffset(0)">오늘</button>
+      <button class="dchip" id="dc1" onclick="pickOffset(1)">어제</button>
+      <button class="dchip" id="dc2" onclick="pickOffset(2)">그제</button>
+      <button class="dchip" id="dcCal" onclick="toggleCal()">📅 다른 날</button>
+    </div>
+    <div class="cal-wrap" id="calWrap">
     <div class="cal-hdr">
       <button class="cal-nav" id="calPrev" onclick="moveMonth(-1)">‹</button>
       <div class="cal-title" id="calTitle"></div>
@@ -230,7 +268,9 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
       <div class="cal-wd">수</div><div class="cal-wd">목</div><div class="cal-wd">금</div><div class="cal-wd">토</div>
     </div>
     <div class="cal-grid" id="calGrid"></div>
-    <div class="cal-info" id="calInfo">날짜를 선택해주세요</div>
+    <div class="cal-info" style="font-size:11px">● 초록 점 = 이미 기록한 날</div>
+    </div>
+    <div class="date-lbl" id="calInfo">날짜를 선택해주세요</div>
   </div>
 
   <!-- 거리 -->
@@ -238,6 +278,13 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
     <div class="km-disp">
       <span class="km-num" id="kmNum">0</span><span class="km-unit"> km</span>
       <div class="km-don" id="kmDon">기부금: 0원</div>
+    </div>
+    <div class="quick-row top">
+      <button class="qbtn" onclick="kpSet('5')">5km</button>
+      <button class="qbtn" onclick="kpSet('10')">10km</button>
+      <button class="qbtn" onclick="kpSet('15')">15km</button>
+      <button class="qbtn" onclick="kpSet('21.1')">하프</button>
+      <button class="qbtn" onclick="kpSet('42.195')">풀코스</button>
     </div>
     <div class="keypad">
       <div class="key" onclick="kp('1')">1</div><div class="key" onclick="kp('2')">2</div>
@@ -249,18 +296,13 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
       <div class="key" style="grid-column:span 3" onclick="kp('0')">0</div>
       <div class="key" onclick="kp('00')">00</div>
     </div>
-    <div class="quick-row">
-      <button class="qbtn" onclick="kpSet('5')">5km</button>
-      <button class="qbtn" onclick="kpSet('10')">10km</button>
-      <button class="qbtn" onclick="kpSet('15')">15km</button>
-      <button class="qbtn" onclick="kpSet('21.1')">하프</button>
-      <button class="qbtn" onclick="kpSet('42.195')">풀코스</button>
-    </div>
   </div>
 
-  <button class="sub-btn" id="donBtn" onclick="submitDon()" disabled>기부러닝 기록 제출 🚀</button>
-  <div class="sub-prev" id="donPrev">이름, 날짜, 거리를 모두 입력해주세요</div>
-  <div class="notice"><strong>💡 안내</strong><br>제출 버튼을 누르면 구글 폼이 자동으로 열립니다.<br>구글 폼에서 <strong>제출</strong>만 한 번 더 눌러주세요.</div>
+  <div class="sub-dock">
+    <div class="sub-prev" id="donPrev" style="margin:0 0 8px">이름, 날짜, 거리를 모두 입력해주세요</div>
+    <button class="sub-btn" id="donBtn" onclick="submitDon()" disabled>기부러닝 기록 제출 🚀</button>
+  </div>
+  <div class="notice"><strong>💡 안내</strong><br>제출 버튼 <strong>한 번</strong>이면 끝납니다.<br>순위 반영까지 1~5분 걸릴 수 있어요. 안 보인다고 다시 제출하지 마세요.</div>
 
 
 </div>
@@ -268,6 +310,12 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
 <div class="page" id="pg-race">
   <!-- 종목 기록 등록 -->
   <!-- 종목 선택 -->
+  <div class="card" style="margin-bottom:12px">
+    <div class="name-row">
+      <span id="raceName" class="name-ph">먼저 이름을 입력해주세요</span>
+      <button class="btn-sm" id="raceNameBtn" onclick="goNameEdit()">이름 입력</button>
+    </div>
+  </div>
   <div class="card" style="margin-bottom:12px">
     <div class="card-title">기록 등록</div>
 
@@ -338,7 +386,10 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
   <div class="ov-em">🎉</div>
   <div class="ov-title" id="ovTitle">완료!</div>
   <div class="ov-msg" id="ovMsg"></div>
-  <button class="ov-btn" onclick="closeOverlay()">확인</button>
+  <div class="ov-actions">
+    <button class="ov-btn" onclick="closeOverlay()">확인</button>
+    <button class="ov-btn ghost" id="ovFallback" style="display:none">구글 폼으로 직접 제출하기</button>
+  </div>
 </div>
 
 <script>
@@ -4409,6 +4460,22 @@ const RAW = `2025. 2. 1,10.18,차봉근
 // ============================================================
 // 데이터 파싱 & 집계
 // ============================================================
+// ===== 공통: HTML 이스케이프 / 이름 정리 =====
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// 분명한 오타만 합침(261221). 소속 유무·다른 소속 같은 애매한 건 운영자 확인 후 추가.
+const NAME_FIX={'울산첨':'울산청','율산청':'울산청','을주서':'울주서','부신청':'부산청','서울첫':'서울청'};
+function normName(n){
+  let v=String(n||'').replace(/[\u00a0\s]+/g,' ').trim();
+  const sp=v.indexOf(' ');
+  if(sp>0){const head=v.slice(0,sp); if(NAME_FIX[head]) v=NAME_FIX[head]+v.slice(sp);}
+  return v;
+}
+function ymdOf(s){ // "2025. 2. 1" 또는 "2025-02-01" → "2025-02-01"
+  const p=String(s).trim().split(/[.\-\/]/).map(x=>x.trim()).filter(Boolean);
+  if(p.length<3)return '';
+  return p[0]+'-'+p[1].padStart(2,'0')+'-'+p[2].padStart(2,'0');
+}
+
 function parseYM(s){
   const p=s.trim().split('.');
   if(p.length<2)return null;
@@ -4417,23 +4484,25 @@ function parseYM(s){
   return y+'-'+m;
 }
 function parseData(raw){
-  const memberTotal={},memberMonth={},monthTotal={};
+  const memberTotal={},memberMonth={},monthTotal={},rows=[];
   raw.trim().split('\n').forEach(line=>{
     const cols=line.split(',');
     if(cols.length<3)return;
     const ym=parseYM(cols[0]);
     const km=parseFloat(cols[1]);
-    const name=cols[2].trim();
+    const name=normName(cols.slice(2).join(','));
     if(!ym||isNaN(km)||km<=0||km>5000||!name)return;
+    rows.push({name,ymd:ymdOf(cols[0]),km});
     memberTotal[name]=(memberTotal[name]||0)+km;
     if(!memberMonth[name])memberMonth[name]={};
     memberMonth[name][ym]=(memberMonth[name][ym]||0)+km;
     monthTotal[ym]=(monthTotal[ym]||0)+km;
   });
-  return{memberTotal,memberMonth,monthTotal};
+  return{memberTotal,memberMonth,monthTotal,rows};
 }
 
-let {memberTotal,memberMonth,monthTotal}=parseData(RAW);
+let {memberTotal,memberMonth,monthTotal,rows:allRows}=parseData(RAW);
+let liveLoaded=false, shownStale=false;
 let months=Object.keys(monthTotal).filter(m=>m!=='unknown').sort();
 const TODAY=new Date(); TODAY.setHours(0,0,0,0);
 const curYM=TODAY.getFullYear()+'-'+String(TODAY.getMonth()+1).padStart(2,'0');
@@ -4445,15 +4514,27 @@ const REC_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vTgohluiCFQ_J
 const REC_FORM='https://docs.google.com/forms/d/e/1FAIpQLSdQimCMDapGhQyG_Av78qEFGE0oMv7Ac8HwWzIZId3DicxE-w/viewform';
 const RF_NAME='entry.467091947', RF_EVENT='entry.775539289', RF_TIME='entry.428635822';
 
-function loadLiveData() {
+function parseCSV(txt){
+  const out=[];let row=[],cur='',q=false;
+  for(let i=0;i<txt.length;i++){
+    const c=txt[i];
+    if(q){ if(c==='"'){ if(txt[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){row.push(cur);cur='';}
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&txt[i+1]==='\n')i++; row.push(cur);out.push(row);row=[];cur=''; }
+    else cur+=c;
+  }
+  if(cur||row.length){row.push(cur);out.push(row);}
+  return out;
+}
+function loadLiveData(cb) {
   fetch(CSV_URL + '&t=' + Date.now())
     .then(r => { if(!r.ok) throw new Error(); return r.text(); })
     .then(txt => {
-      const lines = txt.trim().split('\n').slice(1);
+      const lines = parseCSV(txt).slice(1);
       const recs = [];
-      lines.forEach(line => {
-        // CSV 파싱 (쌍따옴표 제거)
-        const cols = line.split(',').map(c => c.replace(/^"|"$/g,'').trim());
+      lines.forEach(cols => {
+        cols = cols.map(c => c.trim());
         if(cols.length < 4) return;
         const dateRaw = cols[1];
         const kmStr = cols[2];
@@ -4466,23 +4547,26 @@ function loadLiveData() {
         if(parts.length < 2) return;
         const y = parts[0].trim();
         if(!y||isNaN(y)||y<2020||y>2030) return;
-        recs.push(dateRaw + ',' + km + ',' + name);
+        recs.push(dateRaw + ',' + km + ',' + normName(name).replace(/,/g,' '));
       });
       if(recs.length > 10) {
         const res = parseData(recs.join('\n'));
         if(Object.keys(res.memberTotal).length > 5) {
-          memberTotal=res.memberTotal;memberMonth=res.memberMonth;monthTotal=res.monthTotal;
+          memberTotal=res.memberTotal;memberMonth=res.memberMonth;monthTotal=res.monthTotal;allRows=res.rows;
+          liveLoaded=true; setStale(false); prunePending();
           months=Object.keys(monthTotal).filter(m=>m!=='unknown').sort();
           const liveCurYM=TODAY.getFullYear()+'-'+String(TODAY.getMonth()+1).padStart(2,'0');
           selMonth=months.includes(liveCurYM)?liveCurYM:months[months.length-1];
-          renderAll();
+          renderAll(); renderCal(); fillNameList();
           console.log('✅ 실시간 로드 완료: '+recs.length+'건');
         }
       }
+      if(cb) cb();
     })
-    .catch(e => console.log('⚠️ CSV 로드 실패:', e));
+    .catch(e => { console.log('⚠️ CSV 로드 실패:', e); if(!liveLoaded) showStale(); if(cb) cb(); });
 }
-loadLiveData();
+function setStale(on){document.querySelectorAll('[data-stale]').forEach(e=>e.classList.toggle('on',on));}
+function showStale(){ if(liveLoaded||shownStale)return; shownStale=true; setStale(true); renderAll(); renderCal(); fillNameList(); }
 
 // ============================================================
 // 포맷 유틸
@@ -4508,6 +4592,7 @@ function calcPace(totalSec,distKm){
 // 렌더
 // ============================================================
 function renderAll(){
+  if(!liveLoaded && !shownStale){ renderLoading(); return; }
   renderHeader();
   renderMonthScroll();
   renderRank();
@@ -4515,11 +4600,23 @@ function renderAll(){
   renderRecords();
 }
 
+const PREV_DONATION=2330000; // 이전 누적 기부금(화면 하단 설명과 같이 관리)
+function renderLoading(){
+  ['hTotalKm','hTotalDon','hMembers'].forEach(id=>{const e=document.getElementById(id);e.textContent='…';e.classList.add('loading');});
+  const L='<div class="empty-note loading">불러오는 중…</div>';
+  document.getElementById('rankList').innerHTML=L;
+  document.getElementById('allList').innerHTML=L;
+}
 function renderHeader(){
   const tot=Object.values(memberTotal).reduce((a,b)=>a+b,0);
+  const don=(Math.floor(tot*100)+PREV_DONATION).toLocaleString()+'원';
+  const mem=Object.keys(memberTotal).length+'명';
+  ['hTotalKm','hTotalDon','hMembers'].forEach(id=>document.getElementById(id).classList.remove('loading'));
   document.getElementById('hTotalKm').textContent=fmtKm(tot)+' km';
-  document.getElementById('hTotalDon').textContent=(Math.floor(tot*100)+2330000).toLocaleString()+'원';
-  document.getElementById('hMembers').textContent=Object.keys(memberTotal).length+'명';
+  document.getElementById('hTotalDon').textContent=don;
+  document.getElementById('hMembers').textContent=mem;
+  document.getElementById('hMini').innerHTML=
+    `<b style="color:var(--blue)">${fmtKm(tot)} km</b> · <b style="color:var(--green)">${don}</b> · <b style="color:var(--gold)">${mem}</b>`;
 }
 
 function renderMonthScroll(){
@@ -4551,7 +4648,7 @@ function renderRank(){
     return `<div class="rank-card ${rankCls(r)}">
       <div class="rank-top">
         <div class="rank-ico">${rankEmoji(r)}</div>
-        <div style="flex:1"><div class="rank-name">${name}</div><div class="rank-sub">기부 ${fmtWon(km)}</div></div>
+        <div style="flex:1"><div class="rank-name">${esc(name)}</div><div class="rank-sub">기부 ${fmtWon(km)}</div></div>
         <div style="text-align:right"><div class="rank-km">${km.toFixed(1)}<span> km</span></div></div>
       </div>
       <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${barColor(r)}"></div></div>
@@ -4604,7 +4701,7 @@ function renderAlltime(){
       <div class="rank-top">
         <div class="rank-ico">${rankEmoji(r)}</div>
         <div style="flex:1">
-          <div class="rank-name">${name}</div>
+          <div class="rank-name">${esc(name)}</div>
           <div class="rank-sub">연간 기부 ${fmtWon(km)}</div>
         </div>
         <div style="text-align:right">
@@ -4637,6 +4734,7 @@ function saveRec(ev,name,totalSec){
 
 // 실시간 기록 데이터
 let liveRecords = {}; // {10k: {name: sec}, half: ..., full: ...}
+let recLoaded = false;
 
 function parseTimeStr(t) {
   // "0:45:32" or "45:32"
@@ -4646,16 +4744,16 @@ function parseTimeStr(t) {
   return 0;
 }
 
-function loadLiveRecords() {
-  fetch(REC_CSV_URL)
+function loadLiveRecords(cb) {
+  fetch(REC_CSV_URL + '&t=' + Date.now())
     .then(r => { if(!r.ok) throw new Error(); return r.text(); })
     .then(txt => {
-      const lines = txt.trim().split('\n').slice(1);
+      const lines = parseCSV(txt).slice(1);
       const recs = {'10k':{}, 'half':{}, 'full':{}};
-      lines.forEach(line => {
-        const cols = line.split(',').map(c => c.replace(/^"|"$/g,'').trim());
+      lines.forEach(cols => {
+        cols = cols.map(c => c.trim());
         if(cols.length < 4) return;
-        const name = cols[1];
+        const name = normName(cols[1]);
         const event = cols[2];
         const timeStr = cols[3];
         if(!name||!event||!timeStr) return;
@@ -4669,13 +4767,14 @@ function loadLiveRecords() {
         // 최고기록(더 빠른) 유지
         if(!recs[key][name] || sec < recs[key][name]) recs[key][name] = sec;
       });
-      liveRecords = recs;
+      liveRecords = recs; recLoaded = true;
       renderRecords();
+      if(cb) cb();
     })
-    .catch(() => renderRecords());
+    .catch(() => { recLoaded = true; renderRecords(true); if(cb) cb(); });
 }
 
-function renderRecords(){
+function renderRecords(failed){
   Object.entries(EVENTS).forEach(([key,ev])=>{
     const recs = liveRecords[key] || {};
     const sorted = Object.entries(recs).sort((a,b)=>a[1]-b[1]);
@@ -4684,7 +4783,11 @@ function renderRecords(){
       <div class="event-icon">${ev.icon}</div>
       <div><div class="event-name">${ev.name}</div><div class="event-desc">${ev.desc}</div></div>
     </div>`;
-    if(!sorted.length){
+    if(!recLoaded){
+      html+='<div class="empty-note loading">불러오는 중…</div>';
+    } else if(failed && !sorted.length){
+      html+='<div class="empty-note">기록을 불러오지 못했습니다. 잠시 후 다시 열어주세요.</div>';
+    } else if(!sorted.length){
       html+='<div class="empty-note">아직 등록된 기록이 없습니다<br><span style="font-size:11px">⏱️ 기록등록 탭에서 등록하세요</span></div>';
     } else {
       html+=sorted.map(([name,sec],i)=>{
@@ -4692,7 +4795,7 @@ function renderRecords(){
         const pace=calcPace(sec,ev.dist);
         return `<div class="record-card ${rankCls(r)}">
           <div class="rec-rank">${rankEmoji(r)}</div>
-          <div class="rec-name">${name}</div>
+          <div class="rec-name">${esc(name)}</div>
           <div style="text-align:right">
             <div class="rec-time">${fmtTime(sec)}</div>
             <div class="rec-pace">${pace}/km</div>
@@ -4759,7 +4862,7 @@ function updateRecPreview(){
   if(totalSec>0 && myName){
     const pace=calcPace(totalSec,ev.dist);
     document.getElementById('recPreview').innerHTML=
-      `<strong>${myName}</strong> · ${ev.name} · <strong style="color:var(--blue)">${fmtTime(totalSec)}</strong> · 페이스 ${pace}/km`;
+      `<strong>${esc(myName)}</strong> · ${ev.name} · <strong style="color:var(--blue)">${fmtTime(totalSec)}</strong> · 페이스 ${pace}/km`;
     btn.disabled=false;
   } else {
     document.getElementById('recPreview').textContent='시간을 입력해주세요';
@@ -4773,18 +4876,18 @@ function saveRecord(){
   const ev=EVENTS[curEvent];
   const eventNames={'10k':'10km','half':'하프','full':'풀'};
   const timeStr=fmtTime(totalSec);
-  const url=REC_FORM+'?usp=pp_url'
-    +'&'+RF_NAME+'='+encodeURIComponent(myName)
-    +'&'+RF_EVENT+'='+encodeURIComponent(eventNames[curEvent])
-    +'&'+RF_TIME+'='+encodeURIComponent(timeStr);
-  window.open(url,'_blank');
-  document.getElementById('ovTitle').textContent='기록 등록! 🏅';
-  document.getElementById('ovMsg').innerHTML=
-    `<strong>${myName}</strong>님의 ${ev.name} 기록<br>`+
-    `<strong style="color:var(--blue);font-size:20px">${timeStr}</strong><br><br>`+
-    `페이스 ${calcPace(totalSec,ev.dist)}/km<br><br>`+
-    `구글 폼이 열렸습니다.<br><strong>제출 버튼</strong>만 눌러주세요!`;
-  document.getElementById('overlay').classList.add('on');
+  const evName=eventNames[curEvent];
+  const fields={[RF_NAME]:myName,[RF_EVENT]:evName,[RF_TIME]:timeStr};
+  const summary=`<strong>${esc(myName)}</strong>님의 ${ev.name} 기록<br>`+
+    `<strong style="color:var(--blue);font-size:20px">${timeStr}</strong><br>페이스 ${calcPace(totalSec,ev.dist)}/km<br><br>`;
+  const btn=document.getElementById('recBtn'); btn.disabled=true;
+  openOverlay('전송 중…', summary+'잠시만 기다려주세요.');
+  postForm(REC_FORM, fields).then(ok=>{
+    if(!ok){ sendFailed(REC_FORM, fields, summary); return; }
+    openOverlay('기록 등록! 🏅', summary+'<span id="ovCheck">반영 확인 중…</span>');
+    const name=myName, ev2=curEvent;
+    verify(cb=>loadLiveRecords(cb), ()=>liveRecords[ev2] && liveRecords[ev2][normName(name)]===totalSec);
+  });
 }
 
 // ============================================================
@@ -4792,12 +4895,27 @@ function saveRecord(){
 // ============================================================
 let myName=localStorage.getItem('pr_name')||'';
 function initName(){
-  if(myName){
-    document.getElementById('nameLabel').textContent=myName;
-    document.getElementById('nameLabel').className='name-big';
-    document.getElementById('nameBtn').textContent='변경';
-  }
+  if(myName){ myName=normName(myName); localStorage.setItem('pr_name',myName); }
+  showName();
   updateRecPreview(); updateDonState();
+}
+function showName(){
+  const has=!!myName;
+  const a=document.getElementById('nameLabel'), b=document.getElementById('raceName');
+  a.textContent=has?myName:'이름을 입력해주세요'; a.className=has?'name-big':'name-ph';
+  b.textContent=has?myName:'먼저 이름을 입력해주세요'; b.className=has?'name-big':'name-ph';
+  document.getElementById('nameBtn').textContent=has?'변경':'입력';
+  document.getElementById('raceNameBtn').textContent=has?'변경':'이름 입력';
+}
+function goNameEdit(){
+  showPage('input',document.querySelectorAll('.tabb')[0]);
+  const e=document.getElementById('nameEdit');
+  if(!e.classList.contains('on')) toggleNameEdit();
+  scrollTo({top:0,behavior:'smooth'});
+}
+function fillNameList(){
+  const names=Object.keys(memberTotal).sort((a,b)=>a.localeCompare(b,'ko'));
+  document.getElementById('nameList').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
 }
 function toggleNameEdit(){
   const e=document.getElementById('nameEdit');
@@ -4806,15 +4924,19 @@ function toggleNameEdit(){
   if(!on){document.getElementById('nameInp').value=myName;document.getElementById('nameInp').focus();}
 }
 function saveName(){
-  const v=document.getElementById('nameInp').value.trim();
+  const v=normName(document.getElementById('nameInp').value);
   if(!v)return;
+  if(!memberTotal[v]){
+    // 같은 이름(마지막 단어)이 이미 있으면 확인
+    const last=v.split(' ').pop();
+    const sim=Object.keys(memberTotal).filter(n=>n.split(' ').pop()===last);
+    if(sim.length && !confirm('비슷한 이름이 이미 있어요:\n'+sim.join('\n')+'\n\n본인이면 [취소]를 누르고 목록에서 골라주세요.\n새 회원이면 [확인]을 누르세요.')) return;
+  }
   myName=v;
   localStorage.setItem('pr_name',v);
-  document.getElementById('nameLabel').textContent=v;
-  document.getElementById('nameLabel').className='name-big';
-  document.getElementById('nameBtn').textContent='변경';
+  showName();
   document.getElementById('nameEdit').classList.remove('on');
-  updateRecPreview(); updateDonState();
+  renderCal(); updateRecPreview(); updateDonState();
 }
 document.getElementById('nameInp').addEventListener('keydown',e=>{if(e.key==='Enter')saveName();});
 
@@ -4840,12 +4962,35 @@ function renderCal(){
     const dow=dt.getDay();
     let cls='cd'+(fut?' future':dow===0?' ok sun':dow===6?' ok sat':' ok');
     if(tod)cls+=' today';if(sel)cls+=' sel';
+    if(!fut && myDays().has(ymdKey(dt)))cls+=' has';
     const oc=fut?'':` onclick="pickDate(${calY},${calM},${d})"`;
     h+=`<div class="${cls}"${oc}>${d}</div>`;
   }
   const tail=(fd+ld)%7===0?0:7-(fd+ld)%7;
   for(let i=1;i<=tail;i++) h+=`<div class="cd blank">${i}</div>`;
   document.getElementById('calGrid').innerHTML=h;
+}
+const ymdKey=dt=>dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+function myDays(){
+  const s=new Set(); if(!myName)return s;
+  allRows.forEach(r=>{if(r.name===myName)s.add(r.ymd);});
+  getPending().forEach(p=>{if(p.name===myName)s.add(p.ymd);});
+  return s;
+}
+function toggleCal(){
+  const w=document.getElementById('calWrap'); const on=!w.classList.contains('on');
+  w.classList.toggle('on',on); document.getElementById('dcCal').classList.toggle('on',chipOffset()<0);
+  if(on){ if(selDate){calY=selDate.getFullYear();calM=selDate.getMonth();} renderCal(); }
+}
+function pickOffset(n){
+  const d=new Date(TODAY); d.setDate(d.getDate()-n);
+  document.getElementById('calWrap').classList.remove('on');
+  pickDate(d.getFullYear(),d.getMonth(),d.getDate());
+}
+function chipOffset(){
+  if(!selDate)return -1;
+  const n=Math.round((TODAY-selDate)/86400000);
+  return n>=0&&n<=2?n:-1;
 }
 function moveMonth(d){
   const n=new Date(calY,calM+d,1);
@@ -4857,6 +5002,9 @@ function pickDate(y,m,d){
   const isT=selDate.toDateString()===TODAY.toDateString();
   const lbl=(m+1)+'월 '+d+'일 '+WD[selDate.getDay()]+'요일'+(isT?' (오늘)':'');
   document.getElementById('calInfo').innerHTML='선택: <strong>'+lbl+'</strong>';
+  const off=chipOffset();
+  [0,1,2].forEach(i=>document.getElementById('dc'+i).classList.toggle('on',off===i));
+  document.getElementById('dcCal').classList.toggle('on',off<0);
   renderCal(); updateDonState();
 }
 
@@ -4886,7 +5034,7 @@ function updateDonState(){
   document.getElementById('donBtn').disabled=!ok;
   if(ok){
     document.getElementById('donPrev').innerHTML=
-      `<strong>${myName}</strong> · ${selDate.getMonth()+1}월 ${selDate.getDate()}일 · <strong>${km}km</strong> → <strong style="color:var(--green)">${Math.floor(km*100).toLocaleString()}원</strong>`;
+      `<strong>${esc(myName)}</strong> · ${selDate.getMonth()+1}월 ${selDate.getDate()}일 · <strong>${km}km</strong> → <strong style="color:var(--green)">${Math.floor(km*100).toLocaleString()}원</strong>`;
   } else {
     document.getElementById('donPrev').textContent='이름, 날짜, 거리를 모두 입력해주세요';
   }
@@ -4901,16 +5049,59 @@ function submitDon(){
   const mo=String(selDate.getMonth()+1).padStart(2,'0');
   const d=String(selDate.getDate()).padStart(2,'0');
   const y=selDate.getFullYear();
-  const dateVal=y+'-'+mo+'-'+d;
-  const url=FORM_BASE+'?usp=pp_url'
-    +'&'+F_DATE+'='+dateVal
-    +'&'+F_KM+'='+encodeURIComponent(kmStr)
-    +'&'+F_NAME+'='+encodeURIComponent(myName);
-  window.open(url,'_blank');
-  document.getElementById('ovTitle').textContent='제출 완료! 🚀';
-  document.getElementById('ovMsg').innerHTML=
-    `<strong>${myName}</strong>님<br>${mo}월 ${d}일 <strong style="color:var(--blue)">${km}km</strong><br>기부금 <strong>${Math.floor(km*100).toLocaleString()}원</strong> 🎁<br><br>구글 폼이 열렸습니다.<br><strong>제출 버튼</strong>만 눌러주세요!`;
+  const ymd=y+'-'+mo+'-'+d;
+  // 중복 확인: 같은 사람·같은 날·같은 거리
+  const dup=allRows.some(r=>r.name===myName&&r.ymd===ymd&&Math.abs(r.km-km)<0.001)
+         || getPending().some(p=>p.name===myName&&p.ymd===ymd&&Math.abs(p.km-km)<0.001);
+  if(dup && !confirm(`${parseInt(mo)}월 ${parseInt(d)}일 ${km}km 기록이 이미 있어요.\n한 번 더 제출할까요? (같은 날 두 번 뛰었을 때만)`)) return;
+  const fields={[F_DATE+'_year']:String(y),[F_DATE+'_month']:String(parseInt(mo)),[F_DATE+'_day']:String(parseInt(d)),[F_KM]:kmStr,[F_NAME]:myName};
+  const prefill={[F_DATE]:ymd,[F_KM]:kmStr,[F_NAME]:myName};
+  const summary=`<strong>${esc(myName)}</strong>님<br>${mo}월 ${d}일 <strong style="color:var(--blue)">${km}km</strong><br>기부금 <strong>${Math.floor(km*100).toLocaleString()}원</strong> 🎁<br><br>`;
+  document.getElementById('donBtn').disabled=true;
+  openOverlay('전송 중…', summary+'잠시만 기다려주세요.');
+  postForm(FORM_BASE, fields).then(ok=>{
+    if(!ok){ sendFailed(FORM_BASE, prefill, summary); return; }
+    addPending({name:myName,ymd,km,ts:Date.now()});
+    openOverlay('제출 완료! 🚀', summary+'<span id="ovCheck">반영 확인 중…</span>');
+    const name=myName;
+    verify(cb=>loadLiveData(cb), ()=>allRows.some(r=>r.name===name&&r.ymd===ymd&&Math.abs(r.km-km)<0.001));
+  });
+}
+
+// ===== 구글폼 바로 전송 (no-cors: 응답은 못 읽으니 시트 재조회로 확인) =====
+function postForm(viewUrl, fields){
+  const url=viewUrl.replace(/\/viewform$/,'/formResponse');
+  const body=new URLSearchParams(fields);
+  return fetch(url,{method:'POST',mode:'no-cors',body}).then(()=>true).catch(()=>false);
+}
+function sendFailed(viewUrl, prefill, summary){
+  openOverlay('전송 실패 😥', summary+'인터넷 연결 문제로 전송하지 못했습니다.<br>아래 버튼으로 구글 폼에서 직접 제출해주세요.');
+  const fb=document.getElementById('ovFallback');
+  fb.style.display='';
+  fb.onclick=()=>{ window.open(viewUrl+'?usp=pp_url&'+new URLSearchParams(prefill).toString(),'_blank'); };
+}
+function verify(reload, found){
+  const waits=[4000,15000,40000]; let i=0;
+  const step=()=>{
+    if(i>=waits.length){ setCheck('✅ 전송됨. 순위 반영까지 몇 분 걸릴 수 있어요.<br><span style="font-size:12px">다시 제출하지 않으셔도 됩니다.</span>'); return; }
+    setTimeout(()=>reload(()=>{ if(found()) setCheck('✅ 순위에 반영됐습니다!'); else { i++; step(); } }), waits[i]);
+  };
+  step();
+}
+function setCheck(h){const e=document.getElementById('ovCheck'); if(e) e.innerHTML=h;}
+function openOverlay(title,msg){
+  document.getElementById('ovTitle').textContent=title;
+  document.getElementById('ovMsg').innerHTML=msg;
+  document.getElementById('ovFallback').style.display='none';
   document.getElementById('overlay').classList.add('on');
+}
+// 반영 대기 기록(중복 경고·달력 점 표시용, 2시간 뒤 자동 삭제)
+function getPending(){ try{return JSON.parse(localStorage.getItem('pr_pending')||'[]');}catch{return[];} }
+function addPending(p){ const a=getPending(); a.push(p); localStorage.setItem('pr_pending',JSON.stringify(a)); }
+function prunePending(){
+  const now=Date.now();
+  const a=getPending().filter(p=>now-p.ts<7200000 && !allRows.some(r=>r.name===p.name&&r.ymd===p.ymd&&Math.abs(r.km-p.km)<0.001));
+  localStorage.setItem('pr_pending',JSON.stringify(a));
 }
 
 // ============================================================
@@ -4935,6 +5126,7 @@ function showPage(id,btn){
   document.querySelectorAll('.tabb').forEach(b=>b.classList.remove('on'));
   document.getElementById('pg-'+id).classList.add('on');
   btn.classList.add('on');
+  document.getElementById('hdr').classList.toggle('mini',id!=='input');
   if(id==='record'||id==='race'){loadLiveRecords();}
 }
 
@@ -4943,9 +5135,12 @@ function showPage(id,btn){
 // ============================================================
 initName();
 renderAll();
+renderRecords();
 renderCal();
 pickDate(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate());
 focusTime('h');
+loadLiveData();
+setTimeout(showStale, 8000); // 8초 안에 못 불러오면 저장본 표시
 </script>
 </body>
 </html>
