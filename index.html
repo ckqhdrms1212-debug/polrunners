@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🏃 폴러너즈</title>
+<title>폴러너즈</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%231e90ff%22/%3E%3Cg fill=%22none%22 stroke=%22white%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2214%22 cy=%224.5%22 r=%221.8%22/%3E%3Cpath d=%22M8 21l3-6 3 2 1 4M6 12l3-3h4l2 3 3 1M11 15l-1-4%22/%3E%3C/g%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -13,13 +14,15 @@
   --text:#e8f0fe; --muted:#7b9bbc;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100vh;padding-bottom:80px}
+body{background:radial-gradient(1200px 500px at 50% -200px,#0f2440 0%,var(--bg) 60%) fixed,var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100vh;padding-bottom:80px}
 
 /* 헤더 */
 .hdr{background:linear-gradient(180deg,#0a1929,#060a10);border-bottom:1px solid var(--border);padding:16px 16px 0;position:sticky;top:0;z-index:100;max-width:480px;margin:0 auto}
 .hdr-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .logo{font-family:'Black Han Sans',sans-serif;font-size:20px;color:#fff}
+.logo{display:flex;align-items:center;gap:8px}
 .logo span{color:var(--blue)}
+.logo .mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#1e90ff,#00d48a);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(30,144,255,.35)}
 .sub{font-size:11px;color:var(--muted);margin-top:2px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 .stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 8px;text-align:center}
@@ -29,7 +32,8 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
 /* 하단 탭바 */
 .tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#0a1929;border-top:1px solid var(--border);display:flex;z-index:200}
 .tabb{flex:1;padding:8px 2px 12px;border:none;background:none;color:var(--muted);font-size:9px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .15s}
-.tabb .ico{font-size:18px}
+.tabb .ico{display:flex;height:22px}
+.tabb.on .ico{filter:drop-shadow(0 0 6px rgba(30,144,255,.6))}
 .tabb.on{color:var(--blue);font-weight:700}
 
 /* 페이지 */
@@ -52,7 +56,11 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
 .rank-card.r2{border-color:#b0bec555}
 .rank-card.r3{border-color:#cd7c4755}
 .rank-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.rank-ico{font-size:20px;min-width:30px;text-align:center}
+.rank-ico{min-width:30px;display:flex;justify-content:center}
+.rk{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:var(--muted);background:var(--surface2);border:1px solid var(--border)}
+.rk1{background:linear-gradient(135deg,#ffe27a,#f5b400);color:#3a2a00;border:none}
+.rk2{background:linear-gradient(135deg,#e6edf3,#9fb0c0);color:#1d2a36;border:none}
+.rk3{background:linear-gradient(135deg,#f0b07a,#b8682f);color:#2e1405;border:none}
 .rank-name{font-weight:700;font-size:15px;flex:1}
 .rank-km{font-size:18px;font-weight:900;color:var(--blue)}
 .rank-km span{font-size:11px;font-weight:400;color:var(--muted)}
@@ -120,7 +128,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
 /* 완료 오버레이 */
 .overlay{display:none;position:fixed;inset:0;background:rgba(6,10,16,.97);z-index:999;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px}
 .overlay.on{display:flex}
-.ov-em{font-size:68px;margin-bottom:16px}
+.ov-em{margin-bottom:16px;display:flex}
 .ov-title{font-family:'Black Han Sans',sans-serif;font-size:26px;margin-bottom:8px}
 .ov-msg{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:28px}
 .ov-msg strong{color:var(--green)}
@@ -142,14 +150,14 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
 /* 기록 순위 */
 .event-section{margin-bottom:20px}
 .event-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding:10px 14px;background:var(--surface2);border-radius:10px;border:1px solid var(--border)}
-.event-icon{font-size:22px}
+.event-icon{min-width:44px;height:30px;padding:0 8px;border-radius:8px;background:linear-gradient(135deg,#1565c0,#1e90ff);color:#fff;font-size:12px;font-weight:900;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;font-family:'Black Han Sans',sans-serif}
 .event-name{font-size:15px;font-weight:900}
 .event-desc{font-size:11px;color:var(--muted)}
 .record-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 14px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
 .record-card.r1{border-color:#ffc92644;background:linear-gradient(135deg,#1a1500,var(--surface))}
 .record-card.r2{border-color:#b0bec533}
 .record-card.r3{border-color:#cd7c4733}
-.rec-rank{font-size:18px;min-width:28px;text-align:center}
+.rec-rank{min-width:28px;display:flex;justify-content:center}
 .rec-name{flex:1;font-weight:700;font-size:14px}
 .rec-time{font-size:18px;font-weight:900;color:var(--blue);font-family:'Black Han Sans',sans-serif}
 .rec-pace{font-size:10px;color:var(--muted);text-align:right;margin-top:2px}
@@ -194,7 +202,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
 <div class="hdr" id="hdr">
   <div class="hdr-top">
     <a href="https://m.cafe.naver.com/ca-fe/polrunners?tc=section_home_my_cafe" target="_blank" style="text-decoration:none">
-      <div class="logo">🏃 <span>폴러너즈</span> <span style="font-size:12px;color:var(--muted);font-family:'Noto Sans KR',sans-serif;font-weight:400">☞ 카페</span></div>
+      <div class="logo"><span class="mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4" r="2"/><path d="M8 21l3-6 3 2 1 4M6 12l3-3h4l2 3 3 1M11 15l-1-4"/></svg></span><span>폴러너즈</span> <span style="font-size:12px;color:var(--muted);font-family:'Noto Sans KR',sans-serif;font-weight:400">☞ 카페</span></div>
       <div class="sub">1km = 100원 → 참수리사랑재단</div>
     </a>
   </div>
@@ -247,7 +255,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
   </div>
 
   <!-- 기부 기록 입력 -->
-  <div class="card-title" style="margin-bottom:10px">📝 기부러닝 기록 입력</div>
+  <div class="card-title" style="margin-bottom:10px">기부러닝 기록 입력</div>
 
   <!-- 달력 -->
   <div class="card" style="margin-bottom:12px">
@@ -255,7 +263,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
       <button class="dchip" id="dc0" onclick="pickOffset(0)">오늘</button>
       <button class="dchip" id="dc1" onclick="pickOffset(1)">어제</button>
       <button class="dchip" id="dc2" onclick="pickOffset(2)">그제</button>
-      <button class="dchip" id="dcCal" onclick="toggleCal()">📅 다른 날</button>
+      <button class="dchip" id="dcCal" onclick="toggleCal()">다른 날 ▾</button>
     </div>
     <div class="cal-wrap" id="calWrap">
     <div class="cal-hdr">
@@ -300,9 +308,9 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
 
   <div class="sub-dock">
     <div class="sub-prev" id="donPrev" style="margin:0 0 8px">이름, 날짜, 거리를 모두 입력해주세요</div>
-    <button class="sub-btn" id="donBtn" onclick="submitDon()" disabled>기부러닝 기록 제출 🚀</button>
+    <button class="sub-btn" id="donBtn" onclick="submitDon()" disabled>기부러닝 기록 제출</button>
   </div>
-  <div class="notice"><strong>💡 안내</strong><br>제출 버튼 <strong>한 번</strong>이면 끝납니다.<br>순위 반영까지 1~5분 걸릴 수 있어요. 안 보인다고 다시 제출하지 마세요.</div>
+  <div class="notice"><strong>안내</strong><br>제출 버튼 <strong>한 번</strong>이면 끝납니다.<br>순위 반영까지 1~5분 걸릴 수 있어요. 안 보인다고 다시 제출하지 마세요.</div>
 
 
 </div>
@@ -368,22 +376,22 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
 
     <div style="text-align:center;margin-top:12px;font-size:13px;color:var(--muted)" id="recPreview">시간을 입력해주세요</div>
 
-    <button class="sub-btn" id="recBtn" onclick="saveRecord()" disabled>기록 등록하기 🏅</button>
+    <button class="sub-btn" id="recBtn" onclick="saveRecord()" disabled>기록 등록하기</button>
   </div>
 </div>
 
 <!-- 탭바 -->
 <div class="tabbar">
-  <button class="tabb on" onclick="showPage('input',this)"><span class="ico">📝</span>마일리지</button>
-  <button class="tabb" onclick="showPage('rank',this)"><span class="ico">🏆</span>이달순위</button>
-  <button class="tabb" onclick="showPage('all',this)"><span class="ico">📅</span>연간순위</button>
-  <button class="tabb" onclick="showPage('record',this)"><span class="ico">🏅</span>기록순위</button>
-  <button class="tabb" onclick="showPage('race',this)"><span class="ico">⏱️</span>기록등록</button>
+  <button class="tabb on" onclick="showPage('input',this)"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>마일리지</button>
+  <button class="tabb" onclick="showPage('rank',this)"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>이달순위</button>
+  <button class="tabb" onclick="showPage('all',this)"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M8 14h3M8 17h6"/></svg></span>연간순위</button>
+  <button class="tabb" onclick="showPage('record',this)"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M8.5 9 6 3h4l2 4 2-4h4l-2.5 6"/><path d="M12 12v2l1.5 1"/></svg></span>기록순위</button>
+  <button class="tabb" onclick="showPage('race',this)"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>기록등록</button>
 </div>
 
 <!-- 완료 오버레이 -->
 <div class="overlay" id="overlay">
-  <div class="ov-em">🎉</div>
+  <div class="ov-em"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#00d48a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg></div>
   <div class="ov-title" id="ovTitle">완료!</div>
   <div class="ov-msg" id="ovMsg"></div>
   <div class="ov-actions">
@@ -4573,7 +4581,7 @@ function showStale(){ if(liveLoaded||shownStale)return; shownStale=true; setStal
 // ============================================================
 const fmtKm=km=>km>=1000?(km/1000).toFixed(1)+'k':km.toFixed(1);
 const fmtWon=km=>Math.floor(km*100).toLocaleString()+'원';
-const rankEmoji=r=>r===1?'🥇':r===2?'🥈':r===3?'🥉':r+'위';
+const rankEmoji=r=>`<span class="rk rk${r<=3?r:''}">${r}</span>`;
 const rankCls=r=>r===1?'r1':r===2?'r2':r===3?'r3':'';
 const barColor=r=>r===1?'linear-gradient(90deg,#ffc926,#ffdd70)':r===2?'linear-gradient(90deg,#8a9bb0,#b0bec5)':r===3?'linear-gradient(90deg,#8b4513,#cd7c47)':'linear-gradient(90deg,#0a4a8a,#1e90ff)';
 
@@ -4717,9 +4725,9 @@ function renderAlltime(){
 // 기록 순위 (localStorage)
 // ============================================================
 const EVENTS={
-  '10k':{name:'10km',icon:'🔟',dist:10,desc:'10km 완주 기록'},
-  'half':{name:'하프마라톤',icon:'🌗',dist:21.0975,desc:'21.1km 완주 기록'},
-  'full':{name:'풀마라톤',icon:'🏆',dist:42.195,desc:'42.195km 완주 기록'}
+  '10k':{name:'10km',icon:'10K',dist:10,desc:'10km 완주 기록'},
+  'half':{name:'하프마라톤',icon:'HALF',dist:21.0975,desc:'21.1km 완주 기록'},
+  'full':{name:'풀마라톤',icon:'FULL',dist:42.195,desc:'42.195km 완주 기록'}
 };
 
 function getRecords(ev){
@@ -4788,7 +4796,7 @@ function renderRecords(failed){
     } else if(failed && !sorted.length){
       html+='<div class="empty-note">기록을 불러오지 못했습니다. 잠시 후 다시 열어주세요.</div>';
     } else if(!sorted.length){
-      html+='<div class="empty-note">아직 등록된 기록이 없습니다<br><span style="font-size:11px">⏱️ 기록등록 탭에서 등록하세요</span></div>';
+      html+='<div class="empty-note">아직 등록된 기록이 없습니다<br><span style="font-size:11px">기록등록 탭에서 등록하세요</span></div>';
     } else {
       html+=sorted.map(([name,sec],i)=>{
         const r=i+1;
@@ -4884,7 +4892,7 @@ function saveRecord(){
   openOverlay('전송 중…', summary+'잠시만 기다려주세요.');
   postForm(REC_FORM, fields).then(ok=>{
     if(!ok){ sendFailed(REC_FORM, fields, summary); return; }
-    openOverlay('기록 등록! 🏅', summary+'<span id="ovCheck">반영 확인 중…</span>');
+    openOverlay('기록 등록 완료', summary+'<span id="ovCheck">반영 확인 중…</span>');
     const name=myName, ev2=curEvent;
     verify(cb=>loadLiveRecords(cb), ()=>liveRecords[ev2] && liveRecords[ev2][normName(name)]===totalSec);
   });
@@ -5056,13 +5064,13 @@ function submitDon(){
   if(dup && !confirm(`${parseInt(mo)}월 ${parseInt(d)}일 ${km}km 기록이 이미 있어요.\n한 번 더 제출할까요? (같은 날 두 번 뛰었을 때만)`)) return;
   const fields={[F_DATE+'_year']:String(y),[F_DATE+'_month']:String(parseInt(mo)),[F_DATE+'_day']:String(parseInt(d)),[F_KM]:kmStr,[F_NAME]:myName};
   const prefill={[F_DATE]:ymd,[F_KM]:kmStr,[F_NAME]:myName};
-  const summary=`<strong>${esc(myName)}</strong>님<br>${mo}월 ${d}일 <strong style="color:var(--blue)">${km}km</strong><br>기부금 <strong>${Math.floor(km*100).toLocaleString()}원</strong> 🎁<br><br>`;
+  const summary=`<strong>${esc(myName)}</strong>님<br>${mo}월 ${d}일 <strong style="color:var(--blue)">${km}km</strong><br>기부금 <strong>${Math.floor(km*100).toLocaleString()}원</strong><br><br>`;
   document.getElementById('donBtn').disabled=true;
   openOverlay('전송 중…', summary+'잠시만 기다려주세요.');
   postForm(FORM_BASE, fields).then(ok=>{
     if(!ok){ sendFailed(FORM_BASE, prefill, summary); return; }
     addPending({name:myName,ymd,km,ts:Date.now()});
-    openOverlay('제출 완료! 🚀', summary+'<span id="ovCheck">반영 확인 중…</span>');
+    openOverlay('제출 완료', summary+'<span id="ovCheck">반영 확인 중…</span>');
     const name=myName;
     verify(cb=>loadLiveData(cb), ()=>allRows.some(r=>r.name===name&&r.ymd===ymd&&Math.abs(r.km-km)<0.001));
   });
@@ -5075,7 +5083,7 @@ function postForm(viewUrl, fields){
   return fetch(url,{method:'POST',mode:'no-cors',body}).then(()=>true).catch(()=>false);
 }
 function sendFailed(viewUrl, prefill, summary){
-  openOverlay('전송 실패 😥', summary+'인터넷 연결 문제로 전송하지 못했습니다.<br>아래 버튼으로 구글 폼에서 직접 제출해주세요.');
+  openOverlay('전송 실패', summary+'인터넷 연결 문제로 전송하지 못했습니다.<br>아래 버튼으로 구글 폼에서 직접 제출해주세요.');
   const fb=document.getElementById('ovFallback');
   fb.style.display='';
   fb.onclick=()=>{ window.open(viewUrl+'?usp=pp_url&'+new URLSearchParams(prefill).toString(),'_blank'); };
@@ -5092,6 +5100,7 @@ function setCheck(h){const e=document.getElementById('ovCheck'); if(e) e.innerHT
 function openOverlay(title,msg){
   document.getElementById('ovTitle').textContent=title;
   document.getElementById('ovMsg').innerHTML=msg;
+  document.querySelector('.ov-em').style.visibility=/완료/.test(title)?'visible':'hidden';
   document.getElementById('ovFallback').style.display='none';
   document.getElementById('overlay').classList.add('on');
 }
